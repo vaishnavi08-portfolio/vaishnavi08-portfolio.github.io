@@ -828,6 +828,11 @@
   .doc table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .95rem; line-height: 1.5; }
   .doc th { font-family: var(--display); font-weight: 600; text-align: left; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--ink); }
   .doc td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; line-height: 1.5; }
+  .cmp th { font-family: var(--display); font-weight: 600; text-align: left; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--ink); }
+  .cmp td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp td:first-child { font-family: var(--display); font-weight: 600; }
+  .src-note { font-family: var(--display); font-size: .85rem; color: var(--ink-soft); margin-top: 1rem; }
   .formula { font-family: var(--display); font-weight: 600; font-size: 1.05rem; border: 2px solid var(--ink); border-radius: 10px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
   .diagram { overflow-x: auto; margin: 1.25rem 0 1.75rem; border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; -webkit-overflow-scrolling: touch; }
   .diagram pre.mermaid { font-family: var(--display); min-width: 640px; margin: 0; text-align: center; }
@@ -1416,6 +1421,10 @@
       <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 10l3 2-3 2M12 14h4"/></svg><h3>Dispatch Assistant</h3><p>My AI agent side project: an MCP server that keeps grocery orders on time, with guardrails and evals.</p></div>
       <div class="fig">100%<small>evals passed</small></div>
     </a>
+    <a class="row-link side-row" role="link" tabindex="0" data-go="trip-rescue">
+      <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-4 10-5-3-3 4v-5z"/><path d="M13 15l9-7"/></svg><h3>Trip Rescue</h3><p>My strategy case study: where a travel app can win India's first-time international travellers.</p></div>
+      <div class="fig">Strategy<small>competitive analysis</small></div>
+    </a>
   </div>
 </section>
 
@@ -1914,6 +1923,73 @@
   <div class="landed"><div><strong>100%</strong><span>of 30 eval scenarios passed on both models, up from 97% on Sonnet</span></div><div><strong>100%</strong><span>of guardrails held, including injection and bypass attempts</span></div><div><strong>2 → 0</strong><span>tool errors on Haiku after I rewrote the tool descriptions</span></div></div>
   <p class="gap-text" style="margin-top:1.5rem">The trade-off: longer tool descriptions cost 7% more tokens on Sonnet and 20% more on Haiku.</p>
   <div class="hero-links" style="margin-top:2rem"><a class="btn primary" href="https://github.com/vaishnavi08-commits/dispatch-assistant-mcp" target="_blank" rel="noopener">See the code and evals</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <a class="next" role="link" tabindex="0" data-go="trip-rescue"><span>Next project</span><strong>Trip Rescue</strong></a>
+</div></section>
+
+<footer><div class="wrap">© 2026 Vaishnavi Jhariya. <a role="link" tabindex="0" data-go="home">Back to portfolio</a></div></footer>
+</div>
+
+<div class="view" id="v-trip-rescue" data-title="Trip Rescue | Vaishnavi Jhariya" hidden>
+<div class="invert">
+<nav>
+  <div class="wrap">
+    <a class="mark" role="link" tabindex="0" data-go="home">Vaishnavi Jhariya</a>
+    <ul>
+      <li><a role="link" tabindex="0" data-go="home" data-anchor="projects">All projects</a></li>
+      <li><a role="link" tabindex="0" data-go="about">About me</a></li>
+      <li><a role="link" tabindex="0" data-go="home" data-anchor="contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="p-hero"><div class="wrap">
+  <svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-4 10-5-3-3 4v-5z"/><path d="M13 15l9-7"/></svg>
+  <p class="kind">Strategy case study</p>
+  <h1>Trip Rescue</h1>
+  <p class="lede">Where a travel app can win India's first-time international travellers.</p>
+</div></header>
+</div>
+
+<section class="sl"><div class="wrap">
+  <p class="snum"><b>01</b>The gap I noticed</p>
+  <p class="gap-text">Flying home to Jabalpur, my Jaipur to Delhi leg was cancelled 18 hours before boarding. Trains and cabs filled up while I searched, and as a woman travelling alone I didn't feel safe in just any cab, so I paid for an intercity Uber. Nobody helped me recover. Now picture that on someone's first trip abroad.</p>
+  <p class="gap-text" style="margin-top:1rem">That traveller is increasingly common. India's international air traffic reached 7.8 crore passengers in 2025, and visa applications from first-time travellers grew 32%, more than half of it from tier 2 and 3 cities.</p>
+  <div class="table-wrap cmp"><table>
+    <thead><tr><th>Player</th><th>Where it enters the trip</th><th>Strength</th><th>Gap</th></tr></thead>
+    <tbody>
+      <tr><td>MakeMyTrip</td><td>Booking</td><td>Scale and choice: about ₹88,000 Cr in bookings in FY26</td><td>Not built for first-timers; reviewers report slow refunds and being sent to the airline</td></tr>
+      <tr><td>Atlys</td><td>Visa</td><td>Owns the most stressful step, with an on-time-or-refund promise</td><td>Used once per trip; refund disputes after rejections</td></tr>
+      <tr><td>Niyo</td><td>Money abroad</td><td>Zero forex markup; revenue up 80% in FY26</td><td>Only useful once you're already abroad</td></tr>
+    </tbody>
+  </table></div>
+  <p class="gap-text">Each one covers a single step, and all three draw the same complaint: when something goes wrong, it's hard to reach anyone who helps.</p>
+</div></section>
+
+<section class="sl"><div class="wrap">
+  <p class="snum"><b>02</b>How I reframed it</p>
+  <p class="reframe">First-timers don't need another booking app. They need someone who has their back when the trip breaks, from visa to return.</p>
+  <svg class="anim" viewBox="0 0 640 320" role="img" aria-label="Animation: a flight is cancelled, Trip Rescue catches it, shows a flight, a train and a verified cab as options, and a new plan is confirmed"><rect class="k f-card" x="6" y="70" width="200" height="104" rx="16"/><text class="t" x="24" y="108">Flight AI-123</text><text class="ts" x="24" y="138">Jaipur to Delhi</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.08;.13;.88;.94;1" dur="9s" repeatCount="indefinite"/><g transform="rotate(-8 106 196)"><rect class="k f-rose" x="40" y="176" width="132" height="40" rx="8"/><text class="t" x="106" y="203" text-anchor="middle" style="font-size:18px">Cancelled</text></g></g><text class="th" x="100" y="262" text-anchor="middle" opacity="0">caught in minutes<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.16;.21;.88;.94;1" dur="9s" repeatCount="indefinite"/></text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.24;.28;.88;.94;1" dur="9s" repeatCount="indefinite"/><line class="kd" x1="214" y1="122" x2="256" y2="122"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.30;.35;.88;.94;1" dur="9s" repeatCount="indefinite"/><rect class="k f-sky" x="264" y="40" width="176" height="56" rx="12"/><text class="t" x="280" y="75" style="font-size:18px">Flight, 6:40 pm</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.38;.43;.88;.94;1" dur="9s" repeatCount="indefinite"/><rect class="k f-lav" x="264" y="108" width="176" height="56" rx="12"/><text class="t" x="280" y="143" style="font-size:18px">Train, 9:15 pm</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.46;.51;.88;.94;1" dur="9s" repeatCount="indefinite"/><rect class="k f-card" x="264" y="176" width="176" height="56" rx="12"/><text class="t" x="280" y="211" style="font-size:18px">Verified cab</text></g><text class="th" x="392" y="276" text-anchor="middle" opacity="0">ranked: time, price, safety<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.52;.57;.88;.94;1" dur="9s" repeatCount="indefinite"/></text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.62;.66;.88;.94;1" dur="9s" repeatCount="indefinite"/><line class="kd" x1="444" y1="68" x2="468" y2="68"/><rect class="k f-card" x="474" y="40" width="160" height="104" rx="16"/><text class="t" x="492" y="80">New plan</text><text class="t" x="492" y="108">confirmed</text></g><text class="th" x="554" y="180" text-anchor="middle" opacity="0">one tap to book<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.70;.75;.88;.94;1" dur="9s" repeatCount="indefinite"/></text></svg>
+  <p class="anim-cap">illustrative</p>
+</div></section>
+
+<section class="sl"><div class="wrap">
+  <p class="snum"><b>03</b>Decisions that shaped it</p>
+  <ol class="steps"><li><div><b>One must-have, not a super-app</b><span>Version 1 does one thing: recover a broken trip. Safe cabs and a single trip timeline come later.</span></div></li><li><div><b>Watch the flight from the day it's booked</b><span>A light daily check catches schedule changes. In the last 24 hours, live flight data is checked every few minutes, to catch cancellations before the airline's message arrives.</span></div></li><li><div><b>Suggest first, book only when asked</b><span>Two or three options (flight, train or verified cab), ranked by arrival time, price and safety. One tap books the chosen one.</span></div></li><li><div><b>An AI agent with humans behind it</b><span>Humans alone can't handle hundreds of cancellations on a foggy morning. The AI handles detection, options and simple rebookings. A person takes over abroad, on multi-leg trips, when safety is a concern, or whenever the traveller asks, and sees the full context.</span></div></li><li><div><b>Never leave them guessing</b><span>"Your flight is cancelled. Options ready in about 2 minutes," with a "Talk to a person now" button always in view.</span></div></li><li><div><b>Charge for peace of mind</b><span>A Trip Rescue add-on at ₹199 to ₹299 per trip, plus booking commission, pays for live flight data and the human agents.</span></div></li></ol>
+</div></section>
+
+<section class="sl"><div class="wrap">
+  <p class="snum"><b>04</b>How I got there</p>
+  <ol class="process"><li>Started from my own cancelled flight</li><li>Compared MakeMyTrip, Atlys and Niyo on 11 points</li><li>Read public reviews for recurring complaints</li><li>Sized the market from air traffic and visa data</li><li>Set the v1 scope, pricing and metrics</li></ol>
+</div></section>
+
+<section class="sl"><div class="wrap">
+  <p class="snum"><b>05</b>Where it landed</p>
+  <div class="landed"><div><strong>&lt; 30 min</strong><span>target from cancellation to a confirmed new plan</span></div><div><strong>7.8 Cr</strong><span>international air passengers in India in 2025, up 8%</span></div><div><strong>3 of 3</strong><span>players with the same refund and support complaints</span></div></div>
+  <p class="gap-text" style="margin-top:1.5rem">How I'd measure it: the share of rescues the AI completes on its own, how long travellers wait for a person, and how many bookings add Trip Rescue. Guardrails: wrong bookings by the AI kept close to zero, and agent cost per rescued trip.</p>
+  <p class="gap-text" style="margin-top:1rem">What would change my mind: if travellers won't pay for the add-on, I'd test bundling it into travel insurance instead.</p>
+  <p class="src-note">Sources: company results, Inc42, DGCA air traffic data, Atlys visa data and public reviews, as of December 2026. Rupee figures converted at about ₹85 per $.</p>
 </div></section>
 
 <section><div class="wrap">
