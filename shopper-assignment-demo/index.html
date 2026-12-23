@@ -101,13 +101,10 @@
   .store-left .run-id{ font-size:12px; color:var(--muted);}
   .store-mid{ display:flex; gap:28px; flex-wrap:wrap;}
   .store-mid .stat label{ margin-bottom:3px;}
-  .store-right{ display:flex; flex-direction:column-reverse; align-items:center; gap:8px;}
+  .store-right{ display:flex; align-items:center; gap:10px;}
 
   .btn-auto{ background:var(--blue); color:#fff; padding:11px 18px; border-radius:9px; font-size:13.5px; box-shadow:0 2px 8px rgba(45,108,223,.35);}
   .btn-auto:hover{ background:var(--blue-dark);}
-  .run-result{ max-width:156px; text-align:center; font-size:12px; font-weight:700; padding:5px 12px; border-radius:20px; background:var(--green-tint); color:var(--green-text);}
-  .run-result:empty{ display:none;}
-  .run-result.manual{ background:var(--amber-tint); color:var(--amber-text);}
 
   /* Modal */
   .overlay{ position:fixed; inset:0; background:rgba(15,18,26,.5); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;}
@@ -237,7 +234,6 @@
         <div class="stat"><label>Delivery Window</label><div class="val">11:00 AM – 01:00 PM</div></div>
       </div>
       <div class="store-right">
-        <span class="run-result" id="autoStatus" role="status"></span>
         <button class="btn btn-auto" id="autoBtn" onclick="openRecommend()">👤+ Auto Shopper</button>
       </div>
     </div>
@@ -383,12 +379,6 @@ function confirmMixed(){
     </div>
   `;
 
-  // Show the result beside the button; the button stays active so the demo can be run again
-  const status = document.getElementById('autoStatus');
-  status.classList.toggle('manual', bypassed.length>0);
-  if(bypassed.length===0) status.textContent = "✓ Assigned";
-  else if(bypassed.length===shoppers.length) status.textContent = "✎ Manual";
-  else status.textContent = `✓ ${acceptCount} auto · ✎ ${bypassed.length} manual`;
 }
 
 function show(){ document.getElementById('overlay').classList.add('show'); }
