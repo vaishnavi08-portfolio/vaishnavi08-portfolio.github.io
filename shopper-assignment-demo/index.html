@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Shopper Assignment — Interactive Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F5F8;
+    --card:#FFFFFF;
+    --navy:#1B2559;
+    --navy-soft:#3A4374;
+    --muted:#6B7280;
+    --border:#E5E8EE;
+    --blue:#2D6CDF;
+    --blue-dark:#2255BD;
+    --blue-tint:#E7F0FF;
+    --green-tint:#DCF4E6;
+    --green-text:#0E7C42;
+    --amber-tint:#FFF1D6;
+    --amber-text:#966A00;
+    --red-tint:#FDE7E7;
+    --red-text:#B42318;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
+    --shadow-lg: 0 8px 24px rgba(16,24,40,.12), 0 2px 6px rgba(16,24,40,.08);
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12151C; --card:#1A1E27; --navy:#F1F3F8; --navy-soft:#C7CDE0;
+      --muted:#8B93A7; --border:#2A2F3B; --blue-tint:#1B2A4A; --green-tint:#123526;
+      --green-text:#3FD187; --amber-tint:#3A2E10; --amber-text:#E7B24B;
+      --red-tint:#3A1B1B; --red-text:#F2837B;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12151C; --card:#1A1E27; --navy:#F1F3F8; --navy-soft:#C7CDE0;
+    --muted:#8B93A7; --border:#2A2F3B; --blue-tint:#1B2A4A; --green-tint:#123526;
+    --green-text:#3FD187; --amber-tint:#3A2E10; --amber-text:#E7B24B;
+    --red-tint:#3A1B1B; --red-text:#F2837B;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--navy);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:980px; margin:0 auto; padding:32px 20px 80px; }
+
+  /* Header */
+  .topbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;}
+  .topbar h1{ font-size:26px; font-weight:800; margin:0; letter-spacing:-0.01em;}
+  .tz{
+    display:flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; color:var(--navy-soft);
+    box-shadow:var(--shadow);
+  }
+  .demo-note{
+    font-size:12px; color:var(--muted); background:var(--blue-tint); border:1px solid var(--border);
+    padding:8px 12px; border-radius:8px; margin-bottom:20px; line-height:1.5;
+  }
+  .demo-note b{ color:var(--blue-dark); }
+
+  /* Filter row */
+  .filters{ display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:14px 16px; margin-bottom:20px; box-shadow:var(--shadow); flex-wrap:wrap;}
+  .chip{ padding:9px 16px; border-radius:8px; font-size:13px; font-weight:600; border:1px solid var(--border); background:var(--bg); color:var(--navy-soft);}
+  .chip.active{ background:var(--green-tint); color:var(--green-text); border-color:transparent;}
+  .chip-ghost{ padding:9px 16px; border-radius:8px; font-size:13px; color:var(--muted); border:1px dashed var(--border); background:transparent;}
+  .filters .spacer{ flex:1;}
+  .chip-filter{ padding:9px 16px; border-radius:8px; font-size:13px; font-weight:600; border:1px solid var(--border); color:var(--navy-soft); background:var(--bg); position:relative;}
+  .chip-filter::after{ content:""; position:absolute; top:6px; right:6px; width:6px; height:6px; border-radius:50%; background:#E24C4C;}
+
+  /* Run card */
+  .run-card{ background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); overflow:hidden;}
+  .run-head{ display:flex; align-items:center; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px;}
+  .run-title{ display:flex; align-items:center; gap:10px; font-size:18px; font-weight:800;}
+  .badge-count{ background:#F0653B; color:#fff; font-size:12px; font-weight:700; padding:4px 9px; border-radius:20px; display:inline-flex; align-items:center; gap:4px;}
+  .run-actions{ display:flex; gap:10px;}
+  .btn{ border:none; cursor:pointer; font-family:inherit; font-weight:700; font-size:13px; border-radius:8px; padding:10px 16px; display:inline-flex; align-items:center; gap:6px; transition:transform .06s ease, box-shadow .15s ease;}
+  .btn:active{ transform:translateY(1px);}
+  .btn-primary{ background:#2FB566; color:#fff;}
+  .btn-primary:hover{ background:#27A05A;}
+  .btn-outline{ background:var(--card); color:var(--navy-soft); border:1px solid var(--border);}
+  .btn-outline:hover{ background:var(--bg);}
+
+  .stat-row{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px; padding:18px 20px; border-bottom:1px solid var(--border);}
+  .stat label{ display:block; font-size:11.5px; color:var(--muted); margin-bottom:6px; font-weight:600;}
+  .stat .val{ font-size:14.5px; font-weight:700; color:var(--navy);}
+  .pill{ display:inline-block; padding:5px 12px; border-radius:20px; font-size:12.5px; font-weight:700; background:var(--blue-tint); color:var(--blue-dark);}
+
+  .store-section-head{ padding:12px 20px; background:var(--bg); font-size:13.5px; font-weight:700; color:var(--navy-soft); border-bottom:1px solid var(--border);}
+
+  .store-row{ display:flex; align-items:center; justify-content:space-between; padding:18px 20px; flex-wrap:wrap; gap:14px;}
+  .store-left{ display:flex; flex-direction:column; gap:4px; min-width:150px;}
+  .store-left .name{ font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px;}
+  .store-left .run-id{ font-size:12px; color:var(--muted);}
+  .store-mid{ display:flex; gap:28px; flex-wrap:wrap;}
+  .store-mid .stat label{ margin-bottom:3px;}
+  .store-right{ display:flex; align-items:center; gap:10px;}
+
+  .btn-auto{ background:var(--blue); color:#fff; padding:11px 18px; border-radius:9px; font-size:13.5px; box-shadow:0 2px 8px rgba(45,108,223,.35);}
+  .btn-auto:hover{ background:var(--blue-dark);}
+  .btn-auto.done{ background:var(--green-tint); color:var(--green-text); box-shadow:none;}
+  .btn-auto.manual{ background:var(--amber-tint); color:var(--amber-text); box-shadow:none;}
+
+  /* Modal */
+  .overlay{ position:fixed; inset:0; background:rgba(15,18,26,.5); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;}
+  .overlay.show{ display:flex; animation:fadeIn .18s ease;}
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  .modal{ background:var(--card); border-radius:16px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto; box-shadow:var(--shadow-lg); animation:pop .18s ease;}
+  @keyframes pop{ from{opacity:0; transform:translateY(8px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .modal-head{ padding:20px 22px 14px; border-bottom:1px solid var(--border);}
+  .modal-head h2{ margin:0 0 4px; font-size:18px; font-weight:800;}
+  .modal-head p{ margin:0; font-size:13px; color:var(--muted); line-height:1.5;}
+  .modal-body{ padding:16px 22px 6px;}
+  .modal-foot{ padding:16px 22px 20px; display:flex; gap:10px; border-top:1px solid var(--border); flex-wrap:wrap;}
+
+  .shopper-card{ padding:14px; border:1.5px solid var(--border); border-radius:12px; margin-bottom:10px; transition:border-color .15s ease, background .15s ease;}
+  .shopper-card.is-bypass{ border-color:var(--amber-text); background:var(--amber-tint);}
+  .shopper-top{ display:flex; align-items:center; gap:14px;}
+  .avatar{ width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff; flex-shrink:0;}
+  .shopper-info{ flex:1; min-width:0;}
+  .shopper-info .row1{ display:flex; align-items:center; gap:8px; margin-bottom:3px;}
+  .shopper-info .name{ font-weight:700; font-size:14px;}
+  .tag{ font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:.02em;}
+  .tag-fast{ background:var(--green-tint); color:var(--green-text);}
+  .tag-medium{ background:var(--amber-tint); color:var(--amber-text);}
+  .tag-slow{ background:var(--red-tint); color:var(--red-text);}
+  .shopper-info .meta{ font-size:12.5px; color:var(--muted);}
+  .shopper-info .meta b{ color:var(--navy-soft);}
+  .quality{ text-align:right; flex-shrink:0;}
+  .quality .stars{ color:#F5A623; font-size:12px; letter-spacing:1px;}
+  .quality .lbl{ font-size:10.5px; color:var(--muted); margin-top:2px;}
+
+  .seg{ display:flex; align-items:center; gap:8px; flex-shrink:0; cursor:pointer; user-select:none;}
+  .seg input[type="checkbox"]{ width:17px; height:17px; accent-color:var(--amber-text); cursor:pointer; margin:0;}
+  .seg .seg-label{ font-size:12px; font-weight:700; color:var(--navy-soft);}
+  .shopper-card.is-bypass .seg .seg-label{ color:var(--amber-text);}
+
+  .inline-reasons{ margin-top:12px; padding-top:12px; border-top:1px dashed #E7C67A;}
+  .inline-reasons .lbl2{ font-size:11.5px; font-weight:700; color:var(--amber-text); margin-bottom:8px; text-transform:uppercase; letter-spacing:.02em;}
+  .reason-chip-row{ display:flex; flex-wrap:wrap; gap:6px;}
+  .reason-pill{ font-size:12px; font-weight:600; padding:6px 11px; border-radius:20px; border:1.5px solid var(--border); background:var(--card); color:var(--navy-soft); cursor:pointer;}
+  .reason-pill:hover{ border-color:var(--amber-text);}
+  .reason-pill.picked{ background:var(--amber-text); border-color:var(--amber-text); color:#fff;}
+  .reason-pill-desc{ font-size:11.5px; color:var(--muted); margin-top:7px; line-height:1.4; min-height:16px;}
+
+  .summary-line{ display:flex; align-items:center; gap:10px; padding:10px 22px; font-size:12.5px; font-weight:600; color:var(--muted); border-bottom:1px solid var(--border);}
+  .summary-line .dot{ width:7px; height:7px; border-radius:50%; flex-shrink:0;}
+
+  .link-btn{ background:none; border:none; color:var(--muted); font-weight:700; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; font-family:inherit; padding:10px 4px;}
+  .link-btn:hover{ color:var(--navy);}
+
+  .reason-option{ display:flex; gap:12px; align-items:flex-start; padding:12px; border:1.5px solid var(--border); border-radius:10px; margin-bottom:9px; cursor:pointer; transition:border-color .12s ease, background .12s ease;}
+  .reason-option:hover{ border-color:#C6D3EC;}
+  .reason-option.selected{ border-color:var(--blue); background:var(--blue-tint);}
+  .reason-option input{ margin-top:3px; accent-color:var(--blue); flex-shrink:0;}
+  .reason-option .rtext{ font-size:13.5px; font-weight:700; margin-bottom:2px;}
+  .reason-option .rdesc{ font-size:12.5px; color:var(--muted); line-height:1.4;}
+
+  .step-dot{ display:flex; gap:6px; padding:0 22px 12px;}
+  .step-dot span{ width:6px; height:6px; border-radius:50%; background:var(--border);}
+  .step-dot span.on{ background:var(--blue); width:18px; border-radius:4px;}
+
+  .confirm-box{ text-align:center; padding:20px 10px 6px;}
+  .confirm-icon{ width:52px; height:52px; border-radius:50%; background:var(--green-tint); color:var(--green-text); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:24px;}
+  .confirm-box.manual .confirm-icon{ background:var(--amber-tint); color:var(--amber-text);}
+  .confirm-box h3{ margin:0 0 6px; font-size:16px; font-weight:800;}
+  .confirm-box p{ margin:0; font-size:13px; color:var(--muted); line-height:1.5; max-width:360px; margin:0 auto;}
+  .reason-chip{ display:inline-block; margin-top:10px; background:var(--amber-tint); color:var(--amber-text); font-weight:700; font-size:12.5px; padding:5px 12px; border-radius:20px;}
+
+  .wiw-note{ display:flex; gap:10px; align-items:flex-start; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:11px 13px; margin:0 22px 16px; font-size:12px; color:var(--muted); line-height:1.5;}
+  .wiw-note b{ color:var(--navy-soft);}
+  .wiw-dot{ width:7px; height:7px; border-radius:50%; background:var(--green-text); flex-shrink:0; margin-top:5px;}
+
+  @media (max-width:640px){
+    .stat-row{ grid-template-columns:repeat(2,1fr);}
+    .store-mid{ gap:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <h1>Delivery Operations</h1>
+    <div class="tz">🕐 EST (UTC -04:00) ⌄</div>
+  </div>
+
+  <div class="demo-note">
+    <b>Interactive demo</b> — click <b>Auto Shopper</b> below to see the recommendation flow, exactly as it runs in the real Buncha admin dashboard.
+  </div>
+
+  <div class="filters">
+    <div class="chip active">Today</div>
+    <div class="chip-ghost">📅 Date Range</div>
+    <div class="chip-ghost">☐ Unassigned</div>
+    <div class="spacer"></div>
+    <div class="chip-filter">More Filters</div>
+  </div>
+
+  <div class="run-card">
+    <div class="run-head">
+      <div class="run-title">Group #54534 <span class="badge-count">🛍 4</span></div>
+      <div class="run-actions">
+        <button class="btn btn-primary">▶ Start Run</button>
+        <button class="btn btn-outline">🗺 Order Map</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><label>Overall Status</label><span class="pill">Open for orders</span></div>
+      <div class="stat"><label>Total Orders</label><div class="val">4<br><span style="font-weight:400;color:var(--muted);font-size:12px">Items: 8 · Units: 12</span></div></div>
+      <div class="stat"><label>Item Capacity</label><div class="val">12 / 128</div></div>
+      <div class="stat"><label>Order Capacity</label><div class="val">4 / 103</div></div>
+      <div class="stat"><label>Delivery Window</label><div class="val">Apr 30th 2026<br><span style="font-weight:400;color:var(--muted);font-size:12px">11:00 AM – 01:00 PM</span></div></div>
+      <div class="stat"><label>Order Cutoffs</label><div class="val">09:00 AM</div></div>
+    </div>
+
+    <div class="store-section-head">Stores: Meijer (208)</div>
+
+    <div class="store-row">
+      <div class="store-left">
+        <div class="name">Meijer (208) <span class="badge-count" style="background:#F0653B">🛍 4</span></div>
+        <div class="run-id">Run #91546</div>
+      </div>
+      <div class="store-mid">
+        <div class="stat"><label>Status</label><span class="pill" style="background:var(--blue-tint)">Open for orders</span></div>
+        <div class="stat"><label>Total Orders</label><div class="val">4</div></div>
+        <div class="stat"><label>Order Cutoffs</label><div class="val">09:00 AM</div></div>
+        <div class="stat"><label>Delivery Window</label><div class="val">11:00 AM – 01:00 PM</div></div>
+      </div>
+      <div class="store-right">
+        <button class="btn btn-auto" id="autoBtn" onclick="openRecommend()">👤+ Auto Shopper</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const shoppers = [
+  { name:"Priya Nair", tier:"fast", uph:118, orders:2, units:9, eta:"41 min", quality:5, color:"#2FB566" },
+  { name:"Marcus Webb", tier:"medium", uph:74, orders:1, units:2, eta:"22 min", quality:4, color:"#E8A33D" },
+  { name:"Dana Ruiz", tier:"fast", uph:105, orders:1, units:1, eta:"9 min", quality:5, color:"#2D6CDF" },
+];
+
+const reasons = [
+  { t:"Manual assignment required", d:"Dispatcher needs to assign a specific shopper due to an operational requirement or exception." },
+  { t:"Insufficient shopper capacity", d:"No eligible shopper has enough remaining capacity to complete the order within the available shopping time." },
+  { t:"No eligible shopper available", d:"No shopper meets the store, role, shift, or availability requirements." },
+  { t:"2-hour shopping windows", d:"Auto-assignment was built for 1-hour shopping / 1-hour delivery windows. For 2-hour windows, shoppers are assigned manually." },
+  { t:"Shopper already assigned", d:"Avoids duplicate assignment when an order or shopper already has an active assignment." },
+  { t:"Operational exceptions", d:"Orders or runs requiring dispatcher intervention, such as special handling or unusual operating conditions." },
+];
+
+// Per-shopper state: mode = 'accept' | 'bypass', reason = index into reasons or null
+let cardState = shoppers.map(() => ({ mode:'accept', reason:null }));
+
+function initials(name){ return name.split(" ").map(w=>w[0]).join(""); }
+function stars(n){ return "★".repeat(n) + "☆".repeat(5-n); }
+
+function openRecommend(){
+  cardState = shoppers.map(() => ({ mode:'accept', reason:null }));
+  renderRecommend();
+  show();
+}
+
+function renderRecommend(){
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head">
+      <h2>Recommended shoppers</h2>
+      <p>Auto-assigned using UPH-weighted capacity matching for this run's 4 orders. Accept each recommendation, or bypass individual shoppers for manual assignment.</p>
+    </div>
+    <div class="wiw-note">
+      <span class="wiw-dot"></span>
+      <div><b>Synced from WIW</b> — shopper availability pulled live from When I Work for Meijer (208)'s active shift. All 3 shoppers below are confirmed scheduled.</div>
+    </div>
+    <div class="modal-body" id="cardList"></div>
+    <div class="modal-foot">
+      <button class="btn btn-auto" style="flex:1; justify-content:center;" id="confirmBtn" onclick="confirmMixed()">Confirm assignments</button>
+    </div>
+  `;
+  renderCards();
+}
+
+function renderCards(){
+  const list = document.getElementById('cardList');
+  list.innerHTML = shoppers.map((s,i) => {
+    const st = cardState[i];
+    const bypassClass = st.mode==='bypass' ? 'is-bypass' : '';
+    return `
+    <div class="shopper-card ${bypassClass}">
+      <div class="shopper-top">
+        <div class="avatar" style="background:${s.color}">${initials(s.name)}</div>
+        <div class="shopper-info">
+          <div class="row1">
+            <span class="name">${s.name}</span>
+            <span class="tag tag-${s.tier}">${s.tier}</span>
+          </div>
+          <div class="meta"><b>${s.uph} UPH</b> · ${s.orders} order${s.orders>1?'s':''} · ${s.units} units · ETA ${s.eta}</div>
+        </div>
+        <div class="quality">
+          <div class="stars">${stars(s.quality)}</div>
+          <div class="lbl">quality score</div>
+        </div>
+        <div class="seg" onclick="setMode(${i}, '${st.mode==='accept'?'bypass':'accept'}')">
+          <input type="checkbox" ${st.mode==='bypass'?'checked':''} onclick="event.stopPropagation(); setMode(${i}, this.checked?'bypass':'accept')" />
+          <span class="seg-label">Bypass</span>
+        </div>
+      </div>
+      ${st.mode==='bypass' ? `
+      <div class="inline-reasons">
+        <div class="lbl2">Reason for manual assignment</div>
+        <div class="reason-chip-row">
+          ${reasons.map((r,ri) => `<button type="button" class="reason-pill ${st.reason===ri?'picked':''}" onclick="pickReason(${i},${ri})">${r.t}</button>`).join('')}
+        </div>
+        <div class="reason-pill-desc">${st.reason!==null ? reasons[st.reason].d : 'Select a reason to continue.'}</div>
+      </div>` : ``}
+    </div>`;
+  }).join('');
+
+  updateConfirmBtn();
+}
+
+function setMode(i, mode){
+  cardState[i].mode = mode;
+  if(mode==='accept') cardState[i].reason = null;
+  renderCards();
+}
+
+function pickReason(i, ri){
+  cardState[i].reason = ri;
+  renderCards();
+}
+
+function updateConfirmBtn(){
+  const btn = document.getElementById('confirmBtn');
+  const acceptCount = cardState.filter(c=>c.mode==='accept').length;
+  const bypassCount = cardState.filter(c=>c.mode==='bypass').length;
+  const missingReason = cardState.some(c => c.mode==='bypass' && c.reason===null);
+
+  let label = 'Confirm assignments';
+  if(bypassCount>0 && acceptCount>0) label = `Confirm ${acceptCount} auto + ${bypassCount} manual`;
+  else if(bypassCount>0) label = `Send ${bypassCount} to manual assignment`;
+  else label = `Confirm ${acceptCount} auto-assigned`;
+
+  btn.textContent = label;
+  btn.disabled = missingReason;
+  btn.style.opacity = missingReason ? .5 : 1;
+}
+
+function confirmMixed(){
+  const acceptCount = cardState.filter(c=>c.mode==='accept').length;
+  const bypassed = cardState.map((c,i)=>({...c, name:shoppers[i].name})).filter(c=>c.mode==='bypass');
+
+  const summaryRows = bypassed.map(b => `
+    <div class="summary-line" style="border-bottom:none; padding:6px 0;">
+      <span class="dot" style="background:var(--amber-text)"></span>
+      <span><b style="color:var(--navy)">${b.name}</b> — ${reasons[b.reason].t}</span>
+    </div>`).join('');
+
+  document.getElementById('modal').innerHTML = `
+    <div class="confirm-box ${bypassed.length>0 ? 'manual' : ''}">
+      <div class="confirm-icon">${bypassed.length>0 ? '✎' : '✓'}</div>
+      <h3>${acceptCount} auto-assigned${bypassed.length>0 ? `, ${bypassed.length} sent to manual` : ''}</h3>
+      <p>${acceptCount>0 ? `${acceptCount} shopper${acceptCount>1?'s':''} confirmed on the system's recommendation.` : ''}${bypassed.length>0 ? ' The rest need dispatcher judgment before this run starts.' : ' All orders for this run are covered.'}</p>
+    </div>
+    ${bypassed.length>0 ? `<div class="modal-body" style="padding-top:14px;">${summaryRows}</div>` : ''}
+    <div class="modal-foot" style="justify-content:center; border-top:none;">
+      <button class="btn btn-outline" onclick="closeModal()">Done</button>
+    </div>
+  `;
+
+  const btn = document.getElementById('autoBtn');
+  if(bypassed.length===0){
+    btn.textContent = "✓ Assigned";
+    btn.classList.add('done'); btn.classList.remove('manual');
+  } else if(bypassed.length===shoppers.length){
+    btn.textContent = "✎ Manual";
+    btn.classList.add('manual'); btn.classList.remove('done');
+  } else {
+    btn.textContent = `✓ ${acceptCount} auto · ✎ ${bypassed.length} manual`;
+    btn.classList.add('manual'); btn.classList.remove('done');
+  }
+}
+
+function show(){ document.getElementById('overlay').classList.add('show'); }
+function closeModal(){ document.getElementById('overlay').classList.remove('show'); }
+document.getElementById('overlay').addEventListener('click', (e)=>{ if(e.target.id==='overlay') closeModal(); });
+</script>
+</body>
+</html>
