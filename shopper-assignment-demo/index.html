@@ -105,8 +105,9 @@
 
   .btn-auto{ background:var(--blue); color:#fff; padding:11px 18px; border-radius:9px; font-size:13.5px; box-shadow:0 2px 8px rgba(45,108,223,.35);}
   .btn-auto:hover{ background:var(--blue-dark);}
-  .btn-auto.done{ background:var(--green-tint); color:var(--green-text); box-shadow:none;}
-  .btn-auto.manual{ background:var(--amber-tint); color:var(--amber-text); box-shadow:none;}
+  .run-result{ font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:20px; background:var(--green-tint); color:var(--green-text);}
+  .run-result:empty{ display:none;}
+  .run-result.manual{ background:var(--amber-tint); color:var(--amber-text);}
 
   /* Modal */
   .overlay{ position:fixed; inset:0; background:rgba(15,18,26,.5); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;}
@@ -236,6 +237,7 @@
         <div class="stat"><label>Delivery Window</label><div class="val">11:00 AM – 01:00 PM</div></div>
       </div>
       <div class="store-right">
+        <span class="run-result" id="autoStatus" role="status"></span>
         <button class="btn btn-auto" id="autoBtn" onclick="openRecommend()">👤+ Auto Shopper</button>
       </div>
     </div>
@@ -381,17 +383,12 @@ function confirmMixed(){
     </div>
   `;
 
-  const btn = document.getElementById('autoBtn');
-  if(bypassed.length===0){
-    btn.textContent = "✓ Assigned";
-    btn.classList.add('done'); btn.classList.remove('manual');
-  } else if(bypassed.length===shoppers.length){
-    btn.textContent = "✎ Manual";
-    btn.classList.add('manual'); btn.classList.remove('done');
-  } else {
-    btn.textContent = `✓ ${acceptCount} auto · ✎ ${bypassed.length} manual`;
-    btn.classList.add('manual'); btn.classList.remove('done');
-  }
+  // Show the result beside the button; the button stays active so the demo can be run again
+  const status = document.getElementById('autoStatus');
+  status.classList.toggle('manual', bypassed.length>0);
+  if(bypassed.length===0) status.textContent = "✓ Assigned";
+  else if(bypassed.length===shoppers.length) status.textContent = "✎ Manual";
+  else status.textContent = `✓ ${acceptCount} auto · ✎ ${bypassed.length} manual`;
 }
 
 function show(){ document.getElementById('overlay').classList.add('show'); }
