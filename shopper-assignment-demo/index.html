@@ -105,6 +105,8 @@
 
   .btn-auto{ background:var(--blue); color:#fff; padding:11px 18px; border-radius:9px; font-size:13.5px; box-shadow:0 2px 8px rgba(45,108,223,.35);}
   .btn-auto:hover{ background:var(--blue-dark);}
+  .btn-auto.done{ background:var(--green-tint); color:var(--green-text); box-shadow:none;}
+  .btn-auto.manual{ background:var(--amber-tint); color:var(--amber-text); box-shadow:none;}
 
   /* Modal */
   .overlay{ position:fixed; inset:0; background:rgba(15,18,26,.5); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;}
@@ -379,6 +381,17 @@ function confirmMixed(){
     </div>
   `;
 
+  const btn = document.getElementById('autoBtn');
+  if(bypassed.length===0){
+    btn.textContent = "✓ Assigned";
+    btn.classList.add('done'); btn.classList.remove('manual');
+  } else if(bypassed.length===shoppers.length){
+    btn.textContent = "✎ Manual";
+    btn.classList.add('manual'); btn.classList.remove('done');
+  } else {
+    btn.textContent = `✓ ${acceptCount} auto · ✎ ${bypassed.length} manual`;
+    btn.classList.add('manual'); btn.classList.remove('done');
+  }
 }
 
 function show(){ document.getElementById('overlay').classList.add('show'); }
