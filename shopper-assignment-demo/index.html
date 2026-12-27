@@ -249,9 +249,9 @@
 
 <script>
 const shoppers = [
-  { name:"Priya Nair", tier:"fast", uph:118, orders:2, units:9, eta:"41 min", quality:5, color:"#2FB566" },
-  { name:"Marcus Webb", tier:"medium", uph:74, orders:1, units:2, eta:"22 min", quality:4, color:"#E8A33D" },
-  { name:"Dana Ruiz", tier:"fast", uph:105, orders:1, units:1, eta:"9 min", quality:5, color:"#2D6CDF" },
+  { name:"Priya Nair", tier:"fast", uph:118, orders:2, units:9, quality:5, color:"#2FB566" },
+  { name:"Marcus Webb", tier:"medium", uph:74, orders:1, units:2, quality:4, color:"#E8A33D" },
+  { name:"Dana Ruiz", tier:"fast", uph:105, orders:1, units:1, quality:5, color:"#2D6CDF" },
 ];
 
 const reasons = [
@@ -266,6 +266,8 @@ const reasons = [
 // Per-shopper state: mode = 'accept' | 'bypass', reason = index into reasons or null
 let cardState = shoppers.map(() => ({ mode:'accept', reason:null }));
 
+// Pick time in minutes = units / units per hour * 60
+function pickTime(s){ return Math.max(1, Math.round(s.units / s.uph * 60)) + " min"; }
 function initials(name){ return name.split(" ").map(w=>w[0]).join(""); }
 function stars(n){ return "★".repeat(n) + "☆".repeat(5-n); }
 
@@ -307,7 +309,7 @@ function renderCards(){
             <span class="name">${s.name}</span>
             <span class="tag tag-${s.tier}">${s.tier}</span>
           </div>
-          <div class="meta"><b>${s.uph} UPH</b> · ${s.orders} order${s.orders>1?'s':''} · ${s.units} units · ETA ${s.eta}</div>
+          <div class="meta"><b>${s.uph} UPH</b> · ${s.orders} order${s.orders>1?'s':''} · ${s.units} units · Pick time ${pickTime(s)}</div>
         </div>
         <div class="quality">
           <div class="stars">${stars(s.quality)}</div>
