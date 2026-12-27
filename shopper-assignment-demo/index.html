@@ -309,7 +309,7 @@ function renderCards(){
             <span class="name">${s.name}</span>
             <span class="tag tag-${s.tier}">${s.tier}</span>
           </div>
-          <div class="meta"><b>${s.uph} UPH</b> · ${s.orders} order${s.orders>1?'s':''} · ${s.units} units · Pick time ${pickTime(s)}</div>
+          <div class="meta"><b>${s.uph} UPH</b> · ${s.orders} order${s.orders>1?'s':''} · ${s.units} units · Pick ${pickTime(s)}</div>
         </div>
         <div class="quality">
           <div class="stars">${stars(s.quality)}</div>
